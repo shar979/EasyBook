@@ -34,3 +34,50 @@ build/
 # Operating system files
 .DS_Store
 Thumbs.db
+backend/easybook_data.json
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Environment variables
+.env
+.env.*
+
+# Local databases
+db.sqlite3
+db_backup.sqlite3
+
+# Patient data exports
+easybook_data.json
+
+# Django static files
+staticfiles/
+
+# Frontend
+node_modules/
+dist/
+
+# Python cache
+.pytest_cache/
+# EasyBook database backup
+backend/db_backup.sqlite3
+
+# Django collected static files
+backend/staticfiles/
+
+# Local database
+backend/db.sqlite3
+
+# Patient data export
+backend/easybook_data.json
