@@ -10,6 +10,7 @@ import {
   LogOut,
   PlusCircle,
   RefreshCw,
+  UserRound,
 } from 'lucide-react'
 
 import './Dashboard.css'
@@ -28,13 +29,15 @@ function Dashboard() {
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
 
-  const [form, setForm] = useState({
-    doctor: '',
-    service: '',
-    appointment_date: '',
-    appointment_time: '',
-    reason: '',
-  })
+const [form, setForm] = useState({
+  doctor: '',
+  service: '',
+  appointment_date: '',
+  appointment_time: '',
+  reason: '',
+  payment_method: 'mpesa',
+  phone_number: '',
+})
 
   useEffect(() => {
     if (!token) {
@@ -98,12 +101,48 @@ function Dashboard() {
     }
   }
 
-  function handleChange(event) {
-    setForm({
-      ...form,
-      [event.target.name]: event.target.value,
-    })
-  }
+ function handleChange(event) {
+  const { name, value } = event.target
+
+  setForm((previous) => {
+    const updatedForm = {
+      ...previous,
+      [name]: value,
+    }
+
+    if (name === 'doctor' && value) {
+      const selectedDoctor = doctors.find(
+        (doctor) => String(doctor.id) === String(value)
+      )
+
+      const doctorOffersService = selectedDoctor?.services?.some(
+        (serviceId) => String(serviceId) === String(previous.service)
+      )
+
+      if (previous.service && !doctorOffersService) {
+        updatedForm.service = ''
+      }
+    }
+
+    if (name === 'service' && value) {
+      const selectedService = String(value)
+
+      const selectedDoctor = doctors.find(
+        (doctor) => String(doctor.id) === String(previous.doctor)
+      )
+
+      const doctorOffersService = selectedDoctor?.services?.some(
+        (serviceId) => String(serviceId) === selectedService
+      )
+
+      if (previous.doctor && !doctorOffersService) {
+        updatedForm.doctor = ''
+      }
+    }
+
+    return updatedForm
+  })
+}
 
   async function handleBooking(event) {
     event.preventDefault()
@@ -146,6 +185,8 @@ function Dashboard() {
         appointment_date: '',
         appointment_time: '',
         reason: '',
+        payment_method: 'mpesa',
+        phone_number: '',
       })
 
       await loadDashboard()
@@ -155,7 +196,16 @@ function Dashboard() {
       setSubmitting(false)
     }
   }
+function handleChooseService(serviceId) {
+  setForm((previous) => ({
+    ...previous,
+    service: String(serviceId),
+  }))
 
+  document.getElementById('booking-section')?.scrollIntoView({
+    behavior: 'smooth',
+  })
+}
   function handleLogout() {
     localStorage.removeItem('authToken')
     navigate('/login')
@@ -310,7 +360,111 @@ function Dashboard() {
           )}
         </section>
 
-        <section className="dashboard-section booking-section">
+<section className="dashboard-section services-section">
+  <div className="dashboard-section-heading">
+    <div>
+      <span className="dashboard-eyebrow">OUR HEALTHCARE</span>
+      <h2>Available Medical Services</h2>
+      <p>Explore our treatments, prices and qualified specialists.</p>
+    </div>
+  </div>
+
+  {services.filter((service) => service.is_active !== false).length === 0 ? (
+    <p className="dashboard-message">
+      No medical services are currently available.
+    </p>
+  ) : (
+    <div className="row g-4">
+      {services
+        .filter((service) => service.is_active !== false)
+        .map((service) => {
+          const serviceDoctors = doctors.filter((doctor) =>
+            doctor.is_available !== false &&
+            doctor.services?.some(
+              (serviceId) => String(serviceId) === String(service.id)
+            )
+          )
+
+          return (
+            <div className="col-md-6 col-xl-4" key={service.id}>
+              <div className="service-card h-100">
+
+                <div className="service-card-top">
+                  <div className="service-icon">
+                    <Stethoscope size={25} />
+                  </div>
+                  <span className="service-available">
+                    Available
+                  </span>
+                </div>
+
+                <h3>{service.name}</h3>
+
+                <p className="service-description">
+                  {service.description || 'Quality healthcare service provided by our medical team.'}
+                </p>
+
+                <div className="service-details">
+                  <div>
+                    <span>Service Price</span>
+                    <strong>
+                      KSh {Number(service.price).toLocaleString('en-KE')}
+                    </strong>
+                  </div>
+
+                  <div>
+                    <span>Duration</span>
+                    <strong>
+                      <Clock size={15} />
+                      {service.duration} min
+                    </strong>
+                  </div>
+                </div>
+
+                <div className="service-specialists">
+                  <h5>
+                    <UserRound size={18} />
+                    Available Specialists
+                  </h5>
+
+                  {serviceDoctors.length === 0 ? (
+                    <p className="no-specialists">
+                      No available specialists assigned yet.
+                    </p>
+                  ) : (
+                    serviceDoctors.map((doctor) => (
+                      <div className="service-doctor" key={doctor.id}>
+                        <div className="doctor-avatar">
+                          <UserRound size={19} />
+                        </div>
+
+                        <div>
+                          <strong>{doctor.full_name}</strong>
+                          <small>{doctor.specialization}</small>
+                        </div>
+                      </div>
+                    ))
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  className="service-book-btn"
+                  onClick={() => handleChooseService(service.id)}
+                >
+                  Book This Service
+                  <PlusCircle size={17} />
+                </button>
+
+              </div>
+            </div>
+          )
+        })}
+    </div>
+  )}
+</section>
+
+       <section id="booking-section" className="dashboard-section booking-section">
           <div className="dashboard-section-heading">
             <div>
               <h2><PlusCircle size={22} /> Book an Appointment</h2>
@@ -330,14 +484,24 @@ function Dashboard() {
                   required
                 >
                   <option value="">Select a doctor</option>
-                  {doctors.map((doctor) => (
-                    <option key={doctor.id} value={doctor.id}>
-                      {doctor.full_name || doctor.name}
-                      {doctor.specialization
-                        ? ` - ${doctor.specialization}`
-                        : ''}
-                    </option>
-                  ))}
+                  {doctors
+  .filter((doctor) => {
+    if (doctor.is_available === false) return false
+
+    if (!form.service) return true
+
+    return doctor.services?.some(
+      (serviceId) => String(serviceId) === String(form.service)
+    )
+  })
+  .map((doctor) => (
+    <option key={doctor.id} value={doctor.id}>
+      {doctor.full_name || doctor.name}
+      {doctor.specialization
+        ? ` - ${doctor.specialization}`
+        : ''}
+    </option>
+  ))}
                 </select>
               </div>
 
@@ -351,11 +515,25 @@ function Dashboard() {
                   required
                 >
                   <option value="">Select a service</option>
-                  {services.map((service) => (
-                    <option key={service.id} value={service.id}>
-                      {service.name || service.title}
-                    </option>
-                  ))}
+                 {services
+  .filter((service) => {
+    if (service.is_active === false) return false
+
+    if (!form.doctor) return true
+
+    const selectedDoctor = doctors.find(
+      (doctor) => String(doctor.id) === String(form.doctor)
+    )
+
+    return selectedDoctor?.services?.some(
+      (serviceId) => String(serviceId) === String(service.id)
+    )
+  })
+  .map((service) => (
+    <option key={service.id} value={service.id}>
+      {service.name || service.title}
+    </option>
+  ))}
                 </select>
               </div>
 
@@ -396,7 +574,42 @@ function Dashboard() {
                   required
                 />
               </div>
+<div className="col-12">
+  <label className="form-label">Choose Payment Method</label>
 
+  <select
+    className="form-select"
+    name="payment_method"
+    value={form.payment_method}
+    onChange={handleChange}
+    required
+  >
+    <option value="mpesa">M-Pesa</option>
+    <option value="pay_at_clinic">Pay at Clinic</option>
+  </select>
+</div>
+
+{form.payment_method === 'mpesa' && (
+  <div className="col-12">
+    <label className="form-label">M-Pesa Phone Number</label>
+
+    <input
+      type="tel"
+      className="form-control"
+      name="phone_number"
+      value={form.phone_number}
+      onChange={handleChange}
+      placeholder="e.g. 0712345678"
+      pattern="^(07|01)[0-9]{8}$"
+      title="Enter a valid Kenyan mobile number, e.g. 0712345678"
+      required
+    />
+
+    <small className="text-muted">
+      Enter the Safaricom number you want to use for payment.
+    </small>
+  </div>
+)}
               <div className="col-12">
                 <button
                   type="submit"

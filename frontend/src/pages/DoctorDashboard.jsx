@@ -261,37 +261,65 @@ function DoctorDashboard() {
                         </span>
                       </td>
 
-                      <td>
-                        {appointment.status === 'Pending' ? (
-                          <div className="doctor-action-buttons">
-                            <button
-                              className="doctor-approve-btn"
-                              onClick={() =>
-                                updateAppointmentStatus(appointment.id, 'Approved')
-                              }
-                              disabled={actionId === appointment.id}
-                              title="Approve appointment"
-                            >
-                              <Check size={16} />
-                              Approve
-                            </button>
+                     
+<td>
+  {appointment.status === 'Pending' && (
+    <div className="doctor-action-buttons">
+      <button
+        className="doctor-approve-btn"
+        onClick={() =>
+          updateAppointmentStatus(appointment.id, 'Approved')
+        }
+        disabled={actionId === appointment.id}
+      >
+        <Check size={16} />
+        Approve
+      </button>
 
-                            <button
-                              className="doctor-reject-btn"
-                              onClick={() =>
-                                updateAppointmentStatus(appointment.id, 'Cancelled')
-                              }
-                              disabled={actionId === appointment.id}
-                              title="Cancel appointment"
-                            >
-                              <X size={16} />
-                              Cancel
-                            </button>
-                          </div>
-                        ) : (
-                          <span className="doctor-no-action">No actions</span>
-                        )}
-                      </td>
+      <button
+        className="doctor-reject-btn"
+        onClick={() =>
+          updateAppointmentStatus(appointment.id, 'Cancelled')
+        }
+        disabled={actionId === appointment.id}
+      >
+        <X size={16} />
+        Cancel
+      </button>
+    </div>
+  )}
+
+  {appointment.status === 'Approved' && (
+    <div className="doctor-action-buttons">
+      <button
+        className="doctor-approve-btn"
+        onClick={() =>
+          updateAppointmentStatus(appointment.id, 'Completed')
+        }
+        disabled={actionId === appointment.id}
+      >
+        <Check size={16} />
+        Mark Completed
+      </button>
+
+      <button
+        className="doctor-reject-btn"
+        onClick={() =>
+          updateAppointmentStatus(appointment.id, 'Cancelled')
+        }
+        disabled={actionId === appointment.id}
+      >
+        <X size={16} />
+        Cancel
+      </button>
+    </div>
+  )}
+
+  {(appointment.status === 'Completed' ||
+    appointment.status === 'Cancelled') && (
+    <span className="doctor-no-action">No actions</span>
+  )}
+</td>
                     </tr>
                   ))}
                 </tbody>

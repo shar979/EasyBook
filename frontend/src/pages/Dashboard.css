@@ -340,3 +340,178 @@
     font-size: 21px;
   }
 }
+
+/* AVAILABLE MEDICAL SERVICES */
+
+.services-section {
+  background: #ffffff;
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  padding: 23px;
+  background: #ffffff;
+  border: 1px solid #d8f0e8;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(15, 91, 96, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(15, 91, 96, 0.11);
+}
+
+.service-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.service-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: #e8f3ef;
+  color: #0f766e;
+}
+
+.service-available {
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: #e8f3ef;
+  color: #075b60;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.service-card h3 {
+  margin-bottom: 9px;
+  color: #183b4e;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.service-description {
+  min-height: 45px;
+  color: #718581;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.service-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 12px 0 20px;
+  padding: 15px 0;
+  border-top: 1px solid #e8f3ef;
+  border-bottom: 1px solid #e8f3ef;
+}
+
+.service-details div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.service-details span {
+  color: #718581;
+  font-size: 11px;
+}
+
+.service-details strong {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #0f766e;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.service-specialists {
+  flex-grow: 1;
+  margin-bottom: 20px;
+}
+
+.service-specialists h5 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 15px;
+  color: #183b4e;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.service-specialists h5 svg {
+  color: #0f766e;
+}
+
+.service-doctor {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 12px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #e8f3ef;
+}
+
+.doctor-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #d8f0e8;
+  color: #0f766e;
+}
+
+.service-doctor strong {
+  display: block;
+  color: #183b4e;
+  font-size: 12px;
+}
+
+.service-doctor small {
+  display: block;
+  margin-top: 3px;
+  color: #718581;
+  font-size: 11px;
+}
+
+.no-specialists {
+  padding: 12px;
+  border-radius: 8px;
+  background: #f4f7f5;
+  color: #718581;
+  font-size: 12px;
+}
+
+.service-book-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 7px;
+  background: #0f766e;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background 0.2s ease;
+}
+
+.service-book-btn:hover {
+  background: #075b60;
+}

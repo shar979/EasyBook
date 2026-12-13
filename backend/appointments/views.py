@@ -1,3 +1,4 @@
+
 from rest_framework.response import Response
 from rest_framework.generics import ListCreateAPIView, UpdateAPIView
 from rest_framework.permissions import IsAuthenticated
@@ -5,6 +6,7 @@ from rest_framework.exceptions import PermissionDenied, ValidationError
 
 from .models import Appointment
 from .serializers import AppointmentSerializer
+
 
 class AppointmentListCreateAPIView(ListCreateAPIView):
     serializer_class = AppointmentSerializer
@@ -41,6 +43,7 @@ class AppointmentListCreateAPIView(ListCreateAPIView):
 
         serializer.save(patient=self.request.user.patient_profile)
 
+
 class AppointmentStatusUpdateAPIView(UpdateAPIView):
     serializer_class = AppointmentSerializer
     permission_classes = [IsAuthenticated]
@@ -62,17 +65,23 @@ class AppointmentStatusUpdateAPIView(UpdateAPIView):
     def update(self, request, *args, **kwargs):
         appointment = self.get_object()
 
-        if appointment.status != 'Pending':
-            raise ValidationError(
-                "Only pending appointments can be updated."
-            )
-
         new_status = request.data.get('status')
 
-        if new_status not in ['Approved', 'Cancelled']:
-            raise ValidationError(
-                "Status must be Approved or Cancelled."
-            )
+        # Define allowed status transitions
+        allowed_transitions = {
+            'Pending': ['Approved', 'Cancelled'],
+            'Approved': ['Completed', 'Cancelled'],
+        }
+
+        if new_status not in allowed_transitions.get(
+            appointment.status, []
+        ):
+            raise ValidationError({
+                'status': (
+                    f"Cannot change appointment from "
+                    f"{appointment.status} to {new_status}."
+                )
+            })
 
         appointment.status = new_status
         appointment.save(update_fields=['status'])

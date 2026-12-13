@@ -1,10 +1,20 @@
+
 :root {
   font-family: Verdana, Geneva, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  /* EasyBook colours */
+  --easybook-dark: #075b60;
+  --easybook-teal: #0f766e;
+  --easybook-soft: #e8f3ef;
+  --easybook-mint: #d8f0e8;
+  --easybook-white: #ffffff;
+  --easybook-text: #183b4e;
 }
+
 
 * {
   box-sizing: border-box;
@@ -28,4 +38,460 @@ body {
 #root {
   max-width: none;
   text-align: left;
+}
+
+/* =====================================
+   EASYBOOK AUTHENTICATION PAGES
+   Login and Register
+===================================== */
+
+.easy-auth-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 42% 58%;
+  background: #ffffff;
+  font-family: inherit;
+}
+
+.easy-auth-welcome {
+  min-height: 100vh;
+  padding: 42px 9%;
+  background: #073f3b;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.easy-auth-welcome::after {
+  content: "";
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 50%;
+  right: -170px;
+  bottom: 5%;
+  box-shadow:
+    0 0 0 35px rgba(255, 255, 255, 0.025),
+    0 0 0 70px rgba(255, 255, 255, 0.02);
+  pointer-events: none;
+}
+
+.easy-auth-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 23px;
+  font-weight: 750;
+  width: fit-content;
+}
+
+.easy-auth-brand:hover {
+  color: #c9f3e8;
+}
+
+.easy-auth-logo {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  color: #073f3b;
+  background: #a9e8d5;
+}
+
+.easy-auth-welcome-content {
+  max-width: 440px;
+  margin: 55px auto;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.easy-auth-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 30px;
+  color: #b9eddd;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.easy-auth-welcome-content h1 {
+  margin: 25px 0 18px;
+  max-width: 430px;
+  font-size: clamp(36px, 4vw, 55px);
+  line-height: 1.12;
+  font-weight: 750;
+  letter-spacing: -1.5px;
+}
+
+.easy-auth-welcome-content > p {
+  color: #c5dcd8;
+  font-size: 15px;
+  line-height: 1.9;
+  max-width: 390px;
+}
+
+.easy-auth-line {
+  width: 55px;
+  height: 3px;
+  border-radius: 5px;
+  background: #8be0c4;
+  margin: 35px 0;
+}
+
+.easy-auth-benefit {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin: 23px 0;
+  color: #a9e8d5;
+}
+
+.easy-auth-benefit div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.easy-auth-benefit strong {
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.easy-auth-benefit span {
+  color: #c5dcd8;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.easy-auth-footer {
+  color: #a9c6c0;
+  font-size: 12px;
+  margin: 25px 0 0;
+}
+
+.easy-auth-form-panel {
+  min-height: 100vh;
+  padding: 35px 8%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.easy-auth-form-container {
+  width: 100%;
+  max-width: 510px;
+  padding: 15px 0;
+}
+
+.easy-auth-home {
+  display: block;
+  width: fit-content;
+  margin: 0 0 30px auto;
+  color: #53716d;
+  font-size: 13px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.easy-auth-home:hover {
+  color: #087c70;
+}
+
+.easy-auth-heading {
+  margin-bottom: 27px;
+}
+
+.easy-auth-heading-icon {
+  display: grid;
+  place-items: center;
+  width: 47px;
+  height: 47px;
+  margin-bottom: 18px;
+  border-radius: 14px;
+  color: #087c70;
+  background: #e5f6f0;
+}
+
+.easy-auth-heading > p {
+  margin-bottom: 8px;
+  color: #078879;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.easy-auth-heading h2 {
+  color: #183b37;
+  font-size: 30px;
+  font-weight: 750;
+  letter-spacing: -0.7px;
+  margin: 0 0 9px;
+}
+
+.easy-auth-heading > span:last-child {
+  color: #81928e;
+  font-size: 13px;
+}
+
+.easy-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.easy-auth-two-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.easy-auth-field {
+  min-width: 0;
+}
+
+.easy-auth-label {
+  display: block;
+  margin-bottom: 7px;
+  color: #36534e;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.easy-auth-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.easy-auth-input-wrapper > svg {
+  position: absolute;
+  left: 14px;
+  color: #8aaba3;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.easy-auth-input {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid #e0eae6 !important;
+  border-radius: 10px !important;
+  background-color: #fbfdfc !important;
+  color: #24423c !important;
+  font-size: 13px !important;
+  box-shadow: none !important;
+  padding: 11px 13px !important;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.easy-auth-input-wrapper .easy-auth-input {
+  padding-left: 42px !important;
+}
+
+.easy-auth-input:focus {
+  border-color: #42b9a0 !important;
+  box-shadow: 0 0 0 3px rgba(66, 185, 160, 0.12) !important;
+  outline: none;
+}
+
+.easy-auth-input::placeholder {
+  color: #a8b8b3;
+}
+
+.easy-auth-textarea {
+  align-items: flex-start;
+}
+
+.easy-auth-textarea > svg {
+  top: 14px;
+}
+
+.easy-auth-textarea textarea {
+  resize: vertical;
+}
+
+.easy-auth-submit {
+  width: 100%;
+  min-height: 49px;
+  border: none;
+  border-radius: 10px;
+  background: #087c70;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  margin-top: 5px;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.easy-auth-submit:hover:not(:disabled) {
+  background: #06665d;
+  transform: translateY(-1px);
+}
+
+.easy-auth-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.easy-auth-switch {
+  margin: 23px 0 0;
+  text-align: center;
+  color: #84938f;
+  font-size: 13px;
+}
+
+.easy-auth-switch a {
+  color: #087c70;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.easy-auth-switch a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive layout */
+@media (max-width: 900px) {
+  .easy-auth-page {
+    grid-template-columns: 38% 62%;
+  }
+
+  .easy-auth-welcome {
+    padding: 30px 7%;
+  }
+
+  .easy-auth-form-panel {
+    padding: 30px 6%;
+  }
+
+  .easy-auth-welcome-content h1 {
+    font-size: 38px;
+  }
+}
+
+@media (max-width: 650px) {
+  .easy-auth-page {
+    grid-template-columns: 1fr;
+  }
+
+  .easy-auth-welcome {
+    min-height: auto;
+    padding: 25px 7%;
+  }
+
+  .easy-auth-welcome-content {
+    margin: 35px auto 20px;
+  }
+
+  .easy-auth-welcome-content h1 {
+    font-size: 36px;
+  }
+
+  .easy-auth-line {
+    margin: 22px 0;
+  }
+
+  .easy-auth-benefit {
+    margin: 16px 0;
+  }
+
+  .easy-auth-footer {
+    margin-top: 20px;
+  }
+
+  .easy-auth-form-panel {
+    min-height: auto;
+    padding: 35px 7%;
+  }
+
+  .easy-auth-two-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .easy-auth-heading h2 {
+    font-size: 26px;
+  }
+}
+
+/* =====================================
+   EASYBOOK BRAND COLOURS
+===================================== */
+
+.easy-auth-welcome {
+  background: var(--easybook-teal);
+}
+
+.easy-auth-brand:hover {
+  color: var(--easybook-mint);
+}
+
+.easy-auth-logo {
+  background: var(--easybook-mint);
+  color: var(--easybook-dark);
+}
+
+.easy-auth-badge {
+  color: var(--easybook-mint);
+}
+
+.easy-auth-line {
+  background: var(--easybook-mint);
+}
+
+.easy-auth-benefit {
+  color: var(--easybook-mint);
+}
+
+.easy-auth-heading-icon {
+  background: var(--easybook-soft);
+  color: var(--easybook-teal);
+}
+
+.easy-auth-heading > p {
+  color: var(--easybook-teal);
+}
+
+.easy-auth-heading h2 {
+  color: var(--easybook-text);
+}
+
+.easy-auth-submit {
+  background: var(--easybook-teal);
+  color: var(--easybook-white);
+}
+
+.easy-auth-submit:hover:not(:disabled) {
+  background: var(--easybook-dark);
+}
+
+.easy-auth-input:focus {
+  border-color: var(--easybook-teal) !important;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12) !important;
+}
+
+.easy-auth-home:hover,
+.easy-auth-switch a {
+  color: var(--easybook-teal);
+}
+
+.easy-auth-form-panel {
+  background: var(--easybook-white);
 }

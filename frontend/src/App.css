@@ -468,7 +468,7 @@
 }
 
 /* SMALL MOBILE SCREENS */
-@media (max-width: 400px) {
+@media (max-width: 400px) { 
   .hero-actions {
     align-items: flex-start;
     flex-direction: column;

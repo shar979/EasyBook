@@ -1,7 +1,17 @@
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Stethoscope, LogIn } from "lucide-react";
+import {
+  Stethoscope,
+  LogIn,
+  ShieldCheck,
+  UserRound,
+  CalendarDays,
+  HeartPulse,
+  User,
+  LockKeyhole,
+  ArrowRight,
+} from "lucide-react";
 
 function Login() {
   const navigate = useNavigate();
@@ -54,21 +64,16 @@ function Login() {
         );
       }
 
-      // Save login information
       localStorage.setItem("authToken", data.token);
       localStorage.setItem("authUsername", data.username);
       localStorage.setItem("userRole", data.role);
 
-      // Redirect according to account role
       if (data.role === "doctor") {
         navigate("/doctor-dashboard");
-
       } else if (data.role === "patient") {
         navigate("/dashboard");
-
       } else if (data.role === "admin") {
         navigate("/admin-dashboard");
-
       } else {
         localStorage.removeItem("authToken");
         localStorage.removeItem("authUsername");
@@ -85,81 +90,144 @@ function Login() {
   };
 
   return (
-    <div className="auth-page">
-      <div className="auth-card">
-
-        <Link to="/" className="auth-brand">
-          <Stethoscope size={30} />
-          EasyBook
+    <div className="easy-auth-page">
+      <section className="easy-auth-welcome">
+        <Link to="/" className="easy-auth-brand">
+          <span className="easy-auth-logo">
+            <Stethoscope size={25} />
+          </span>
+          <span>EasyBook</span>
         </Link>
 
-        <h2>Welcome Back!</h2>
+        <div className="easy-auth-welcome-content">
+          <span className="easy-auth-badge">
+            <ShieldCheck size={15} />
+            YOUR HEALTH MATTERS
+          </span>
 
-        <p className="auth-subtitle">
-          Sign in to access your EasyBook account.
+          <h1>Welcome Back to Better Healthcare.</h1>
+
+          <p>
+            Your healthcare journey continues here.
+            Sign in to manage your appointments, connect
+            with specialists and take control of your health.
+          </p>
+
+          <div className="easy-auth-line" />
+
+          <div className="easy-auth-benefit">
+            <CalendarDays size={21} />
+            <div>
+              <strong>Manage your appointments</strong>
+              <span>Keep track of your upcoming visits.</span>
+            </div>
+          </div>
+
+          <div className="easy-auth-benefit">
+            <HeartPulse size={21} />
+            <div>
+              <strong>Healthcare made simpler</strong>
+              <span>Access your healthcare services with ease.</span>
+            </div>
+          </div>
+
+          <div className="easy-auth-benefit">
+            <UserRound size={21} />
+            <div>
+              <strong>Stay connected</strong>
+              <span>Connect with doctors and healthcare professionals.</span>
+            </div>
+          </div>
+        </div>
+
+        <p className="easy-auth-footer">
+          © {new Date().getFullYear()} EasyBook. Your health, made easier.
         </p>
+      </section>
 
-        {error && (
-          <div className="alert alert-danger">
-            {error}
-          </div>
-        )}
+      <section className="easy-auth-form-panel">
+        <div className="easy-auth-form-container">
+          <Link to="/" className="easy-auth-home">
+            Back to home
+          </Link>
 
-        <form onSubmit={handleSubmit}>
+          <div className="easy-auth-heading">
+            <span className="easy-auth-heading-icon">
+              <LogIn size={23} />
+            </span>
 
-          <div className="mb-3">
-            <label className="form-label">
-              Username
-            </label>
+            <p>WELCOME BACK</p>
 
-            <input
-              type="text"
-              name="username"
-              className="form-control"
-              placeholder="Enter your username"
-              value={formData.username}
-              onChange={handleChange}
-              required
-            />
+            <h2>Sign in to EasyBook</h2>
+
+            <span>
+              Enter your login details to access your account.
+            </span>
           </div>
 
-          <div className="mb-4">
-            <label className="form-label">
-              Password
-            </label>
+          {error && (
+            <div className="alert alert-danger" role="alert">
+              {error}
+            </div>
+          )}
 
-            <input
-              type="password"
-              name="password"
-              className="form-control"
-              placeholder="Enter your password"
-              value={formData.password}
-              onChange={handleChange}
-              required
-            />
-          </div>
+          <form onSubmit={handleSubmit} className="easy-auth-form">
+            <div className="easy-auth-field">
+              <label className="easy-auth-label">
+                Username
+              </label>
 
-          <button
-            type="submit"
-            className="auth-submit-btn"
-            disabled={loading}
-          >
-            {loading ? "Signing in..." : "Login"}
-            <LogIn size={18} />
-          </button>
+              <div className="easy-auth-input-wrapper">
+                <User size={17} />
 
-        </form>
+                <input
+                  type="text"
+                  name="username"
+                  className="form-control easy-auth-input"
+                  placeholder="Enter your username"
+                  value={formData.username}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
+            </div>
 
-        <p className="auth-switch">
-          Don't have an account?{" "}
-          <Link to="/register">Register here</Link>
-        </p>
+            <div className="easy-auth-field">
+              <label className="easy-auth-label">
+                Password
+              </label>
 
-        <Link to="/" className="auth-home-link">
-          Back to Home
-        </Link>
+              <div className="easy-auth-input-wrapper">
+                <LockKeyhole size={17} />
 
-      </div>
+                <input
+                  type="password"
+                  name="password"
+                  className="form-control easy-auth-input"
+                  placeholder="Enter your password"
+                  value={formData.password}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              className="easy-auth-submit"
+              disabled={loading}
+            >
+              {loading ? "Signing in..." : "Sign in"}
+              {!loading && <ArrowRight size={18} />}
+            </button>
+          </form>
+
+          <p className="easy-auth-switch">
+            Don't have an account?{" "}
+            <Link to="/register">Create an account</Link>
+          </p>
+        </div>
+      </section>
     </div>
   );
 }

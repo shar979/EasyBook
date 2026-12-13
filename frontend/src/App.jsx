@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import DoctorDashboard from './pages/DoctorDashboard'
 import Dashboard from './pages/Dashboard'
 import AdminDashboard from './pages/AdminDashboard'
@@ -23,6 +24,27 @@ import Register from './pages/Register'
 import './App.css'
 
 function Home() {
+  const [services, setServices] = useState([])
+  const [loadingServices, setLoadingServices] = useState(true)
+
+  useEffect(() => {
+    fetch('http://127.0.0.1:8000/api/services/')
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error('Failed to load services')
+        }
+        return response.json()
+      })
+      .then((data) => {
+        setServices(data)
+      })
+      .catch((error) => {
+        console.error('Error fetching services:', error)
+      })
+      .finally(() => {
+        setLoadingServices(false)
+      })
+  }, [])
   const features = [
     {
       icon: <CalendarCheck size={30} />,
@@ -161,6 +183,68 @@ function Home() {
 
         {/* About */}
         <section className="about-section" id="about">
+
+        {/* Available Medical Services */}
+        <section className="features-section" id="medical-services">
+          <div className="container">
+            <div className="section-heading">
+              <span className="section-eyebrow">
+                OUR MEDICAL SERVICES
+              </span>
+              <h2>Explore Our Services & Prices</h2>
+              <p>
+                Find the healthcare service you need and view its price
+                before booking your appointment.
+              </p>
+            </div>
+
+            {loadingServices ? (
+              <p className="text-center">Loading services...</p>
+            ) : services.filter((service) => service.is_active !== false).length === 0 ? (
+              <p className="text-center">
+                No medical services are currently available.
+              </p>
+            ) : (
+              <div className="row g-4">
+                {services
+                  .filter((service) => service.is_active !== false)
+                  .map((service) => (
+                    <div className="col-md-6 col-lg-4" key={service.id}>
+                      <div className="feature-card h-100">
+                        <div className="feature-icon">
+                          <Stethoscope size={30} />
+                        </div>
+
+                        <h3>{service.name}</h3>
+
+                        <p>
+                          {service.description || 'Quality healthcare service.'}
+                        </p>
+
+                        <h4 className="text-success fw-bold">
+                          KSh {Number(service.price).toLocaleString('en-KE')}
+                        </h4>
+
+                        <p className="text-muted mb-3">
+                          <Clock size={16} className="me-1" />
+                          {service.duration} minutes
+                        </p>
+
+                        <Link
+                          to="/register"
+                          className="btn appointment-btn"
+                        >
+                          Book This Service
+                          <ArrowRight size={17} />
+                        </Link>
+                      </div>
+                    </div>
+                  ))}
+              </div>
+            )}
+          </div>
+        </section>
+
           <div className="container">
             <div className="about-content">
               <span className="section-eyebrow">ABOUT EASYBOOK</span>

@@ -35,6 +35,7 @@ const emptyServiceForm = {
   is_active: true,
 };
 
+
 function AdminDashboard() {
   const navigate = useNavigate();
 
@@ -57,6 +58,7 @@ function AdminDashboard() {
   const [editingService, setEditingService] = useState(null);
   const [serviceForm, setServiceForm] = useState(emptyServiceForm);
   const [savingService, setSavingService] = useState(false);
+const [selectedServiceDoctors, setSelectedServiceDoctors] = useState([]);
 
   const token = localStorage.getItem("authToken");
   const username = localStorage.getItem("authUsername");
@@ -150,20 +152,22 @@ function AdminDashboard() {
     setShowDoctorForm(true);
   };
 
-  const openEditDoctorForm = (doctor) => {
-    setEditingDoctor(doctor);
+ const openEditDoctorForm = (doctor) => {
+  console.log("Edit button clicked:", doctor);
 
-    setDoctorForm({
-      full_name: doctor.full_name || "",
-      specialization: doctor.specialization || "",
-      email: doctor.email || "",
-      phone: doctor.phone || "",
-      services: doctor.services || [],
-      is_available: doctor.is_available,
-    });
+  setEditingDoctor(doctor);
 
-    setShowDoctorForm(true);
-  };
+  setDoctorForm({
+    full_name: doctor.full_name || "",
+    specialization: doctor.specialization || "",
+    email: doctor.email || "",
+    phone: doctor.phone || "",
+    services: doctor.services || [],
+    is_available: doctor.is_available,
+  });
+
+  setShowDoctorForm(true);
+};
 
   const handleDoctorChange = (e) => {
     const { name, value, checked, type } = e.target;
@@ -276,22 +280,22 @@ const handleServiceChange = (e) => {
     setShowServiceForm(true);
   };
 
-  const openEditServiceForm = (service) => {
-    setEditingService(service);
-
-    setServiceForm({
-      name: service.name || "",
-      description: service.description || "",
-      price: service.price || "",
-      duration: service.duration || "",
-      is_active: service.is_active,
-    });
-
-    setShowServiceForm(true);
-  };
 
 
 
+const openEditServiceForm = (service) => {
+  setEditingService(service);
+
+  setServiceForm({
+    name: service.name || "",
+    description: service.description || "",
+    price: service.price || "",
+    duration: service.duration || "",
+    is_active: service.is_active,
+  });
+
+  setShowServiceForm(true);
+};
   const handleServiceSubmit = async (e) => {
     e.preventDefault();
 
@@ -374,6 +378,45 @@ const handleServiceChange = (e) => {
     }
   };
 
+// APPOINTMENT MANAGEMENT
+const handleAppointmentStatus = async (appointment, newStatus) => {
+  const confirmed = window.confirm(
+    `Are you sure you want to change this appointment to ${newStatus}?`
+  );
+
+  if (!confirmed) return;
+
+  setError("");
+
+  try {
+    const response = await fetch(
+      `${API_URL}/appointments/${appointment.id}/status/`,
+      {
+        method: "PATCH",
+        headers: getHeaders(),
+        body: JSON.stringify({
+          status: newStatus,
+        }),
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        data.status?.[0] ||
+        data.detail ||
+        "Unable to update appointment status."
+      );
+    }
+
+    await fetchData();
+
+  } catch (err) {
+    setError(err.message || "Unable to update appointment.");
+  }
+};
+  
   // DASHBOARD STATISTICS
   const stats = [
     {
@@ -758,13 +801,14 @@ const handleServiceChange = (e) => {
                       <th>Date</th>
                       <th>Time</th>
                       <th>Status</th>
+                      <th>Actions</th>
                     </tr>
                   </thead>
 
                   <tbody>
                     {appointments.length === 0 ? (
                       <tr>
-                        <td colSpan="6" className="admin-empty">
+                        <td colSpan="7" className="admin-empty">
                           No appointments available.
                         </td>
                       </tr>
@@ -781,6 +825,56 @@ const handleServiceChange = (e) => {
                               {appointment.status}
                             </span>
                           </td>
+                          <td>
+  <div className="d-flex flex-wrap gap-2">
+    {appointment.status === "Pending" && (
+      <>
+        <button
+          className="btn btn-sm btn-success"
+          onClick={() =>
+            handleAppointmentStatus(appointment, "Approved")
+          }
+        >
+          Approve
+        </button>
+
+        <button
+          className="btn btn-sm btn-outline-danger"
+          onClick={() =>
+            handleAppointmentStatus(appointment, "Cancelled")
+          }
+        >
+          Cancel
+        </button>
+      </>
+    )}
+
+    {appointment.status === "Approved" && (
+      <>
+        <button
+          className="btn btn-sm btn-primary"
+          onClick={() =>
+            handleAppointmentStatus(appointment, "Completed")
+          }
+        >
+          Mark Completed
+        </button>
+
+        <button
+          className="btn btn-sm btn-outline-danger"
+          onClick={() =>
+            handleAppointmentStatus(appointment, "Cancelled")
+          }
+        >
+          Cancel
+        </button>
+      </>
+    )}
+
+    {(appointment.status === "Completed" ||
+      appointment.status === "Cancelled") && "—"}
+  </div>
+</td>
                         </tr>
                       ))
                     )}

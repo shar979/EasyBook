@@ -11,6 +11,10 @@ class Appointment(models.Model):
         ('Completed', 'Completed'),
         ('Cancelled', 'Cancelled'),
     ]
+    PAYMENT_METHOD_CHOICES = [
+        ('mpesa', 'M-Pesa'),
+        ('pay_at_clinic', 'Pay at Clinic'),
+    ]
 
     patient = models.ForeignKey(
         Patient,
@@ -35,9 +39,20 @@ class Appointment(models.Model):
 
     reason = models.TextField(blank=True)
 
+    payment_method = models.CharField(
+        max_length=20,
+        choices=PAYMENT_METHOD_CHOICES,
+        default='mpesa'
+    )
+
+    phone_number = models.CharField(
+        max_length=15,
+        blank=True,
+        null=True
+    )
     status = models.CharField(
         max_length=20,
-        choices=STATUS_CHOICES,
+        choices=STATUS_CHOICES,    
         default='Pending'
     )
 
