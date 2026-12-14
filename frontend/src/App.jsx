@@ -28,7 +28,7 @@ function Home() {
   const [loadingServices, setLoadingServices] = useState(true)
 
   useEffect(() => {
-    fetch('http://127.0.0.1:8000/api/services/')
+    fetch('`${import.meta.env.VITE_API_URL}/api/services/`')
       .then((response) => {
         if (!response.ok) {
           throw new Error('Failed to load services')
